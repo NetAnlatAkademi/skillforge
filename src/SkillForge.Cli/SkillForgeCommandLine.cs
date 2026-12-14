@@ -77,6 +77,7 @@ internal static partial class SkillForgeCommandLine
         root.Subcommands.Add(BuildGraphCommand(services, globals));
         root.Subcommands.Add(BuildDiscoverCommand(services, globals));
         root.Subcommands.Add(BuildDiscoveryCommand(services, globals));
+        root.Subcommands.Add(BuildAgentsCommand(services));
 
         return root;
     }

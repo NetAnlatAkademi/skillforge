@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using SkillForge.Application.Abstractions;
+using SkillForge.Application.Coordination;
 using SkillForge.Application.Discovery;
 using SkillForge.Application.Graph;
 using SkillForge.Application.Identity;
@@ -16,8 +17,10 @@ using SkillForge.Application.Skills;
 using SkillForge.Application.Updates;
 using SkillForge.Application.Validation;
 using SkillForge.Cli.Commands;
+using SkillForge.Cli.Commands.Agents;
 using SkillForge.Domain.Discovery;
 using SkillForge.Infrastructure;
+using SkillForge.Infrastructure.Coordination;
 using SkillForge.Infrastructure.Discovery;
 using SkillForge.Infrastructure.Mcp;
 using SkillForge.Infrastructure.Migration;
@@ -199,6 +202,18 @@ internal static class CompositionRoot
         services.AddSingleton<GraphCommandRunner>();
         services.AddSingleton<DiscoverCommandRunner>();
         services.AddSingleton<DiscoveryVerifyCommandRunner>();
+
+        services.AddSingleton<IBoundedProcessRunner, BoundedProcessRunner>();
+        services.AddSingleton<ICoordinationStore>(_ => new FileCoordinationStore(FileCoordinationStore.DefaultLocation()));
+        services.AddSingleton<ISandboxRunner, SandboxTestRunner>();
+        services.AddSingleton(_ => FakeAgentOptions.ForCurrentProcess());
+        services.AddSingleton<IAgentProvider, FakeAgentProvider>();
+        services.AddSingleton<IAgentProvider, ClaudeCodeAgentProvider>();
+        services.AddSingleton<IAgentProvider, CodexAgentProvider>();
+        services.AddSingleton<IAgentProvider, GeminiCliAgentProvider>();
+        services.AddSingleton(_ => AgentsConsole.System());
+        services.AddSingleton<AgentsCommandRunner>();
+        services.AddSingleton<AgentsDemoRunner>();
 
         // ValidateOnBuild turns a missing or unresolvable registration into a failure here rather than when
         // the user runs a command. It is what makes the composition smoke test meaningful.

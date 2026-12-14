@@ -69,3 +69,6 @@ dotnet_diagnostic.CA2007.severity = none      # ConfigureAwait is not required i
 dotnet_diagnostic.CA1848.severity = none      # LoggerMessage source generators are not worth it at this size
 dotnet_diagnostic.CA1031.severity = warning   # Never swallow a bare Exception (roadmap §23)
 dotnet_diagnostic.CA1000.severity = none      # OperationResult<T>.Success/Failure factories are the point of the type
+
+[{src/SkillForge.Domain/Coordination/**.cs,src/SkillForge.Application/Coordination/**.cs,src/SkillForge.Infrastructure/Coordination/**.cs}]
+dotnet_diagnostic.CS1591.severity = none

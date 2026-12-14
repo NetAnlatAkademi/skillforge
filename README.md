@@ -86,7 +86,8 @@ SkillForge reports concrete diagnostics and risk signals. It deliberately does *
 
 Full options are in [docs/cli-reference.md](docs/cli-reference.md); CI usage, including SARIF upload, is in
 [docs/ci.md](docs/ci.md). The graph's evidence model is in [docs/graph.md](docs/graph.md), the discovery trust
-model in [docs/discovery.md](docs/discovery.md), and skills served over MCP in [docs/mcp-skills.md](docs/mcp-skills.md).
+model in [docs/discovery.md](docs/discovery.md), and skills served over MCP in [docs/mcp-skills.md](docs/mcp-skills.md). The optional, off-by-default multi-agent
+module (`skillforge agents`) is described in [docs/multi-agent.md](docs/multi-agent.md).
 
 ### Drawing what is wired to what
 

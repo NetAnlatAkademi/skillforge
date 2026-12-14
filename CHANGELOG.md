@@ -8,6 +8,16 @@ Versions are `YY.DayOfYear.Build` — `26.208.1` is the first build on 27 July 2
 carries no promise about compatibility from its shape. Breaking changes are called out in the notes instead.
 Roadmap milestone names ("v0.1.0 — Local Validator") label scope, not releases; see `docs/architecture.md`.
 
+## [Unreleased]
+
+### Added — optional multi-agent coordination
+
+`skillforge agents` (off by default): Codex, Claude Code and Gemini CLI analyse one task independently, review each
+other's structured findings and propose one patch that SkillForge validates, tests in an isolated copy and applies only
+after explicit approval. Profiles bind each project to one account; every share is previewed and approved per
+provider and content. `skillforge agents demo` runs the whole flow offline with three fake agent processes. See
+`docs/multi-agent.md`.
+
 ## [26.314.1] — 2026-11-10
 
 ### Added — skills served over MCP, and whether what arrived is what was described
